@@ -54,6 +54,8 @@ Skip flags: `.\run-all-post-provision-test.ps1 -SkipToken`, `-SkipApi`, `-SkipRo
 
 ## Local pre-flight (before prod post provision test)
 
+Use Node.js 24 and npm 11.21.3. Run `npm ci` from `Layer2_Archivist_App` before starting the local checks.
+
 Run on every test session:
 
 ```powershell
@@ -63,18 +65,13 @@ npx tsc --noEmit
 npm run build
 ```
 
-Cypress read-only E2E (requires dev server on port 5173):
+Cypress read-only E2E (requires the dev server on port 5173, not the backend):
 
 ```powershell
-# Terminal 1 — optional: local API on 8000 for dev mock auth
-cd apps/archivist-api
-python app.py
+# Terminal 1 — from Layer2_Archivist_App
+npm run dev --workspace=apps/archivist-app
 
-# Terminal 2
-cd apps/archivist-app
-npm run dev
-
-# Terminal 3 — from repo root
+# Terminal 2 — from Layer2_Archivist_App
 npm run cypress:run
 ```
 
@@ -119,7 +116,7 @@ Primary UI validation on **`ARCHIVIST_APP_URL`** (AGW). Sign in with Entra; use 
 
 ## Cypress (local mocked E2E)
 
-From repo root:
+From `Layer2_Archivist_App`:
 
 ```powershell
 npx cypress open                                    # interactive
