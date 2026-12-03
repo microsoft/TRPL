@@ -2,15 +2,25 @@
   "name": "lia-agent-api-docs",
   "version": "1.0.0",
   "private": true,
-  "packageManager": "npm@10.8.2",
+  "packageManager": "npm@11.6.2",
+  "engines": {
+    "node": "^24.11.0",
+    "npm": ">=11.5.1"
+  },
   "scripts": {
     "install:ci": "npm ci",
     "generate:asyncapi": "bash scripts/generate_asyncapi.sh --force-write",
     "postinstall": "npm run generate:asyncapi"
   },
   "dependencies": {
-    "@asyncapi/cli": "3.1.1",
+    "@asyncapi/cli": "6.2.3",
+    "@asyncapi/generator": "3.5.2",
     "@asyncapi/html-template": "3.5.5",
     "@asyncapi/react-component": "3.0.2"
+  },
+  "overrides": {
+    "@asyncapi/cli@6.2.3": {
+      "@asyncapi/modelina-cli": "5.10.2-next.1"
+    }
   }
 }

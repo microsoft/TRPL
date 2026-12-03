@@ -7,22 +7,19 @@ set -euo pipefail
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$APP_DIR"
 
-force_write_flag=()
-if [[ "$*" == *"--force-write"* ]]; then
-    force_write_flag=(--force-write)
-fi
-
-if [[ ! -x node_modules/.bin/asyncapi ]]; then
-    echo "AsyncAPI dependencies are missing. Run 'npm install' first." >&2
+if [[ ! -d node_modules/@asyncapi/generator || ! -d node_modules/@asyncapi/html-template ]]; then
+    echo "AsyncAPI dependencies are missing. Run 'npm ci' first." >&2
     exit 1
 fi
 
-node_modules/.bin/asyncapi generate fromTemplate \
-    static/asyncapi.yaml \
-    ./node_modules/@asyncapi/html-template \
-    -o static/asyncapi \
-    --use-new-generator \
-    "${force_write_flag[@]}"
+node --input-type=module - "$@" <<'JS'
+import Generator from '@asyncapi/generator';
+
+const generator = new Generator('./node_modules/@asyncapi/html-template', 'static/asyncapi', {
+    forceWrite: process.argv.includes('--force-write'),
+});
+await generator.generateFromFile('static/asyncapi.yaml');
+JS
 
 cp \
     node_modules/@asyncapi/react-component/browser/standalone/without-parser.js.LICENSE.txt \

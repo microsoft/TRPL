@@ -66,6 +66,9 @@ and fails at startup when required LLM configuration is missing.
 ### Prerequisites
 
 - Python 3.11+
+- For interactive AsyncAPI docs: Node.js 24 (at least 24.11.0) and npm
+  11.5.1 or later. This project pins Node.js 24.13.0 in `.nvmrc` and npm
+  11.6.2 in `package.json`.
 - LLM API access (OpenAI-compatible API, configured via environment variables)
 
 ### Installation
@@ -81,7 +84,8 @@ and fails at startup when required LLM configuration is missing.
 3. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
-   npm install
+   nvm install  # If using nvm, select the project's pinned Node.js release
+   npm ci
    ```
 
 4. **Set up environment variables:**
@@ -152,17 +156,25 @@ and fails at startup when required LLM configuration is missing.
 
 ### Updating AsyncAPI docs
 
-The interactive site is generated from package-managed dependencies during
-`npm install`. If changing the WebSocket interface:
+The `npm ci` postinstall step generates the interactive site. Generation uses
+the installed AsyncAPI Generator and HTML template, so regenerating does not
+need registry access. If changing the WebSocket interface:
 
-1. Update static/asyncapi.yaml to reflect the change
+1. Update `static/asyncapi.yaml` to reflect the change
 2. Re-generate the interactive AsyncAPI docs:
 
 ```bash
 npm run generate:asyncapi
 ```
 
-The generated `static/asyncapi/` directory is intentionally excluded from Git.
+The generated `static/asyncapi/` directory is intentionally excluded from Git
+and from the local Docker build. For the interactive docs, generate them before
+starting the API directly and open `/asyncapi`. The `/asyncapi.yaml` endpoint
+serves the source specification without a Node.js build.
+
+The Modelina CLI override uses an upstream patch prerelease because the Microsoft
+npm feed rejects 5.10.1. Remove the override when an accepted stable release
+within AsyncAPI CLI's dependency range is available.
 
 ## Usage
 
