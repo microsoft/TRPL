@@ -81,16 +81,18 @@ docker compose --env-file Layer1_Data_foundations/.env.local \
 
 ### Prerequisites
 
-- **Node.js 20.19+** and npm 10.8.2
+- **Node.js 24.x** and **npm 11.21.3** for the root workspace and Cypress. With nvm, run `nvm install` and `nvm use` from `Layer2_Archivist_App`.
 - **Python 3.10+**
 - Git
 
+The frontend Docker build uses its own package and lockfile on Node.js 20; it does not install the root tooling.
+
 ### Step 1: Install Root Dependencies
 
-From the project root directory:
+From `Layer2_Archivist_App`, install the root tooling and workspace dependencies:
 
 ```powershell
-npm install
+npm ci
 ```
 
 ### Step 2: Set Up and Run the Backend API
@@ -123,17 +125,10 @@ Available endpoints:
 
 ### Step 3: Set Up and Run the Frontend App
 
-Open a **new terminal** window and run:
+Open a **new terminal** window in `Layer2_Archivist_App` and run:
 
 ```powershell
-# From project root, navigate to frontend
-cd apps\archivist-app
-
-# Install dependencies (first time only)
-npm install
-
-# Run the development server
-npm run dev
+npm run dev --workspace=apps/archivist-app
 ```
 
 The frontend will start on **http://localhost:5173**
