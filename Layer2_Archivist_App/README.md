@@ -82,7 +82,7 @@ docker compose --env-file Layer1_Data_foundations/.env.local \
 ### Prerequisites
 
 - **Node.js 20.19+** and npm 10.8.2
-- **Python 3.10+**
+- **Python 3.12** for local setup of the Backend API and Azure Functions
 - Git
 
 ### Step 1: Install Root Dependencies
@@ -95,14 +95,15 @@ npm install
 
 ### Step 2: Set Up and Run the Backend API
 
-Open a terminal and run:
+If you already have a `venv` created with another Python version, rename it
+before creating the Python 3.12 environment. Open a terminal and run:
 
 ```powershell
 # Navigate to the API directory
 cd apps\archivist-api
 
-# Create a virtual environment (first time only)
-python -m venv venv
+# Create a Python 3.12 virtual environment (first time only)
+py -3.12 -m venv venv
 
 # Activate the virtual environment
 .\venv\Scripts\Activate.ps1
