@@ -16,7 +16,7 @@ azure-servicebus==7.14.3
 azure-keyvault-secrets==4.11.1
 azure-mgmt-monitor==7.0.0
 azure-mgmt-web==11.0.1
-azure-monitor-opentelemetry-exporter==1.0.0b60
+azure-monitor-opentelemetry-exporter==1.0.0b59
 
 # -----------------------------------------------------------------------------
 # IMAGE PROCESSING / OCR PREPROCESSING
