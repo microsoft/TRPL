@@ -28,7 +28,7 @@
         "@types/node": "^24.0.0",
         "azurite": "^3.38.0",
         "concurrently": "^8.2.2",
-        "rimraf": "^5.0.5",
+        "rimraf": "^6.1.4",
         "typescript": "^5.9.2"
     },
     "engines": {
