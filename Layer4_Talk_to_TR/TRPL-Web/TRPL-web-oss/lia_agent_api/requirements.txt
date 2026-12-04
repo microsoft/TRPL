@@ -27,7 +27,7 @@ opentelemetry-sdk==1.45.2
 opentelemetry-semantic-conventions==0.66b2
 opentelemetry-util-http==0.66b2
 PyJWT==2.15.0
-python-dotenv==1.2.1
+python-dotenv==1.2.2
 numpy==2.4.1
 uvicorn[standard]==0.38.0
 websockets==17.0.1
