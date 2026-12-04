@@ -82,7 +82,7 @@ docker compose --env-file Layer1_Data_foundations/.env.local \
 ### Prerequisites
 
 - **Node.js 24.x** and **npm 11.21.3** for the root workspace and Cypress. With nvm, run `nvm install` and `nvm use` from `Layer2_Archivist_App`.
-- **Python 3.10+**
+- **Python 3.12** for local setup of the Backend API and Azure Functions
 - Git
 
 The frontend Docker build uses its own package and lockfile on Node.js 20; it does not install the root tooling.
@@ -97,14 +97,15 @@ npm ci
 
 ### Step 2: Set Up and Run the Backend API
 
-Open a terminal and run:
+If you already have a `venv` created with another Python version, rename it
+before creating the Python 3.12 environment. Open a terminal and run:
 
 ```powershell
 # Navigate to the API directory
 cd apps\archivist-api
 
-# Create a virtual environment (first time only)
-python -m venv venv
+# Create a Python 3.12 virtual environment (first time only)
+py -3.12 -m venv venv
 
 # Activate the virtual environment
 .\venv\Scripts\Activate.ps1
