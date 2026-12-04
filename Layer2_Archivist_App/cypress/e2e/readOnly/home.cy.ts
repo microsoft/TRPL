@@ -74,10 +74,12 @@ describe('Home Page - Read-Only UI Tests', () => {
   });
 
   it('should display document rows with correct data', () => {
-    cy.contains('Test Document 1').should('be.visible');
-    cy.contains('Test Document 2').should('be.visible');
-    cy.contains('Library of Congress').should('be.visible');
-    cy.contains('National Archives').should('be.visible');
+    cy.contains('tbody tr', 'Test Document 1')
+      .should('be.visible')
+      .and('contain.text', 'Library of Congress');
+    cy.contains('tbody tr', 'Test Document 2')
+      .should('be.visible')
+      .and('contain.text', 'National Archives');
   });
 
   it('should display search input', () => {

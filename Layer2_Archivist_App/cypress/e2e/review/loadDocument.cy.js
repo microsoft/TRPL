@@ -8,19 +8,24 @@
  */
 describe('@integration Review Page - Load Document', () => {
 
-  const documentId = Cypress.env('REVIEW_DOCUMENT_ID');
+  let documentId;
 
-  if (!documentId) {
-    throw new Error(
-      'Set CYPRESS_REVIEW_DOCUMENT_ID to the ID of an existing read-only test document.'
-    );
-  }
+  before(() => {
+    cy.env(['REVIEW_DOCUMENT_ID']).then(({ REVIEW_DOCUMENT_ID }) => {
+      if (!REVIEW_DOCUMENT_ID) {
+        throw new Error(
+          'Set CYPRESS_REVIEW_DOCUMENT_ID to the ID of an existing read-only test document.'
+        );
+      }
+      documentId = REVIEW_DOCUMENT_ID;
+    });
+  });
 
   beforeEach(() => {
-  cy.intercept('GET', '**/review/**').as('getReview');
-  cy.visit(`/review/${documentId}`);
-  cy.wait('@getReview');
-});
+    cy.intercept('GET', '**/review/**').as('getReview');
+    cy.visit(`/review/${documentId}`);
+    cy.wait('@getReview');
+  });
   it('should load the review page successfully', () => {
     cy.url().should('include', `/review/${documentId}`);
     cy.contains('Review').should('be.visible');
