@@ -32,5 +32,3 @@ opentelemetry-instrumentation-logging==0.47b0
 openai==2.53.0
 pymupdf==1.28.2
 Pillow==13.0.0
-# Optional: for testing
-pytest==8.2.1

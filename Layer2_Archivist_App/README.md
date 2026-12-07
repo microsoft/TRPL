@@ -167,9 +167,25 @@ python app.py                 # Run with hot reload
 
 ```powershell
 # From project root
-npm run test     # Run all tests
+npm run test     # Run JavaScript workspace tests
 npm run lint     # Run all linters
 ```
+
+For the API unit tests, start with a fresh Python 3.12 virtual environment from
+`Layer2_Archivist_App`. The test requirements install the API runtime
+dependencies as well as pytest and its async plugin.
+
+```powershell
+cd apps\archivist-api
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.test.txt
+python -m pytest tests/test_blob_service.py tests/test_cosmos_service_local_behavior.py `
+    tests/test_etag_helpers.py tests/test_etag_roundtrip.py tests/test_service_bus.py
+```
+
+These tests do not need a running API or Azure services. `tests/test_api.py` is
+an endpoint smoke-test script and is not part of this unit-test command.
 
 ## Project Structure
 
