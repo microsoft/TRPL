@@ -172,9 +172,9 @@ and from the local Docker build. For the interactive docs, generate them before
 starting the API directly and open `/asyncapi`. The `/asyncapi.yaml` endpoint
 serves the source specification without a Node.js build.
 
-The Modelina CLI override uses an upstream patch prerelease because the Microsoft
-npm feed rejects 5.10.1. Remove the override when an accepted stable release
-within AsyncAPI CLI's dependency range is available.
+The docs build uses the Generator API directly and does not require the AsyncAPI
+CLI. The npm overrides keep the transitive docs toolchain on patched versions;
+remove them when the upstream packages select those versions themselves.
 
 ## Usage
 
