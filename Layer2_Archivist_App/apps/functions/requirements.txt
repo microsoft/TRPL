@@ -6,7 +6,7 @@ azure-storage-blob==12.16.0
 azure-search-documents==11.5.0
 azure-cosmos==4.5.1
 # Direct dependency: helper/cosmos_client.py imports `requests` explicitly
-requests==2.32.3
+requests==2.33.0
 openai==1.58.1
 tiktoken==0.7.0
 pydantic==2.12.3

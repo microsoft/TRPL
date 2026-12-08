@@ -477,6 +477,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+To run the unit tests, install the separate test requirements in the same
+environment:
+
+```bash
+python -m pip install -r requirements.test.txt
+python -m pytest tests
+```
+
 ### 2. Label the zones (required the first time you deploy)
 
 Label the entry and mic regions on a screenshot of the camera view:
@@ -691,7 +699,8 @@ camera_platform/
 ├── config/
 │   └── botsort.yaml                    BoT-SORT tracker parameters
 │
-└── requirements.txt
+├── requirements.txt
+└── requirements.test.txt
 ```
 
 **Total code: ~5,200 lines of Python**
