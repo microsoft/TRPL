@@ -173,8 +173,11 @@ starting the API directly and open `/asyncapi`. The `/asyncapi.yaml` endpoint
 serves the source specification without a Node.js build.
 
 The docs build uses the Generator API directly and does not require the AsyncAPI
-CLI. The npm overrides keep the transitive docs toolchain on patched versions;
+CLI. The npm overrides pin compatible versions of transitive dependencies;
 remove them when the upstream packages select those versions themselves.
+The remaining `tar` dependency is pinned to 7.5.24 because `pacote` still
+requires the v7 extraction stream API. Moving to v8 requires a compatible
+upstream release or replacing the dependency path.
 
 ## Usage
 
