@@ -156,9 +156,10 @@ and fails at startup when required LLM configuration is missing.
 
 ### Updating AsyncAPI docs
 
-The `npm ci` postinstall step generates the interactive site. Generation uses
-the installed AsyncAPI Generator and HTML template, so regenerating does not
-need registry access. If changing the WebSocket interface:
+The `npm ci` postinstall step generates the interactive site. Generation renders
+the installed AsyncAPI HTML template with the React SDK, so regenerating does
+not need registry access or the general-purpose AsyncAPI Generator. If changing
+the WebSocket interface:
 
 1. Update `static/asyncapi.yaml` to reflect the change
 2. Re-generate the interactive AsyncAPI docs:
@@ -172,12 +173,8 @@ and from the local Docker build. For the interactive docs, generate them before
 starting the API directly and open `/asyncapi`. The `/asyncapi.yaml` endpoint
 serves the source specification without a Node.js build.
 
-The docs build uses the Generator API directly and does not require the AsyncAPI
-CLI. The npm overrides pin compatible versions of transitive dependencies;
-remove them when the upstream packages select those versions themselves.
-The remaining `tar` dependency is pinned to 7.5.24 because `pacote` still
-requires the v7 extraction stream API. Moving to v8 requires a compatible
-upstream release or replacing the dependency path.
+The npm overrides pin patched versions of transitive dependencies. Remove
+them when the upstream packages select those versions themselves.
 
 ## Usage
 
